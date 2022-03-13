@@ -42,7 +42,27 @@ Todos estos datos fueron extraídos directamente del sitio web en formato CSV me
 Los fueron recuperados el día _**4 de Marzo de 2022**_ y se encuentran disponibles de igual forma en este repositorio. Puedes acceder a el en el siguiente enlace: [Datos originales](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/Datos_originales) 
 
 ## Limpieza y Modelado de datos
-El proceso de limpieza y modelado de datos se realizo mediante la ejecución de un script desarrollado en Python, el cual ejecuta las instrucciones necesarias para arrojar como salida un sólo CSV que unifica los todos los indicadores por país para poder ser usados en nuestro sitio Web
+El proceso de limpieza y modelado de datos se realizo mediante la ejecución de un script desarrollado en Python, el cual ejecuta las instrucciones necesarias para arrojar como salida un CSV que unifica los todos los indicadores por país para poder ser usados en nuestro sitio Web. Para poder ejecutar el script es necesario cumplir con los siguientes puntos. 
+
+### Pre-requisitos
+* Descarga de archivos CSV del sitio web, estos deben estar alojados en la misma ruta donde se tenga alojado el script
+* Instalación de Python 3.8.8 o superior : [Python 3.8.8](https://www.python.org/downloads/release/python-388/) 
+* Instalación de la librería pandas: [Pandas](https://pandas.pydata.org/docs/getting_started/install.html)
+
+Opcional
+
+* Instalación de Git para la clonación del proyecto. Esto es opcional debido a que con la descarga del archivo .py es suficiente
+### Ejecución del script 
+Para correr el archivo ejecuta la instrucción 
+```
+py format_data.py
+```
+O de igual forma puedes utilizar la consola de tu IDE para la ejecución. Al finalizar la ejecución se genera el archivo proyecto_data.csv listo para ser cargado en Google Data Studio
+
+### Código
+Puedes encontrarlo en el siguiente enlace:
+* [format_data.py](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/Code/format_data.py)
+El código esta debidamente comentado para un mejor entendimiento y de igual forma, los apartados de Limpieza de datos y Modelamiento buscan describir y documentar la lógica detrás del código. 
 
 ### Estructura original de los datos
 Cada uno de los indicadores se encuentran separados, es decir, cada CSV corresponde a un indicador diferente con una estructura similar a la que se observa en la siguiente imagen: 
