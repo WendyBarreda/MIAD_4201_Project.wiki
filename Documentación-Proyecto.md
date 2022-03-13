@@ -54,7 +54,7 @@ Opcional
 * Instalación de Git para la clonación del proyecto. Esto es opcional debido a que con la descarga del archivo .py es suficiente
 ### Ejecución del script 
 Para correr el archivo ejecuta la instrucción 
-```
+```python
 py format_data.py
 ```
 O de igual forma puedes utilizar la consola de tu IDE para la ejecución. Al finalizar la ejecución se genera el archivo proyecto_data.csv listo para ser cargado en Google Data Studio
@@ -73,17 +73,68 @@ Las características relevantes se los CSV son:
 * Nombre del país
 * Rango de años de los que tenemos información disponible 
 * Columna vacías entre el rango de los años 
-* Países con información faltante o campos con caracteres como puntos
+* Filas con información faltante o campos con caracteres como puntos
 
 ### Limpieza de datos
-
 #### Limpieza de cabeceras y pie de pagina
-Debido a que no es información relevante para el objetivo de este proyecto se elimina toda esta información de 
-
+Para iniciar el proceso de limpieza de datos se carga cada CSV mediante la implementación del comando read_csv de la librería pandas en Python. Debido a que la información de la cabeceras y pie de página no es información relevante para el objetivo de este proyecto se elimina toda esta información adicionando los parametros skiprows y nrows al momento de de la lectura
+```python
+df = pd.read_csv('Total population (millions).csv', skiprows = start_valid_rows, nrows = total_rows, encoding='ISO-8859-1')
+```
+#### Eliminación de columnas vacías entre el rango de los años 
+Una vez que el dataframe es generado se procede a la eliminación de columnas vacias entre el rango de años para cada indicador, lo cual se logra mediante la siguiente sentencia
+```python
+df.drop([col for col in df.columns if 'Unnamed' in col], inplace=True, axis=1)
+```
+#### Normalización de valores vacíos, nulos y NA 
+Para todos aquellos valores que el dataframe registró con estos valores se realiza un reemplazo para normalizar a espacios en blanco.
+```python
+df.fillna(default_value)
+```
+#### Selección de los años
+Debido a que algunos indicadores presentan rangos diferentes en los años, se tomo la decisión de utilizar únicamente la información que comprende del año 2010 al 2019 
 
 ### Modelamiento de datos 
+El primer paso fue definir una estructura que nos permitiera consolidar todos los indicadores en un solo CSV que nos facilitara su utilización en Google Data Studio, por lo cual se opto por un formato que tuviera como llaves el país y año seguido de las columnas de todos los indicadores como se ejemplifica a continuación: 
 
+|country|year |hdi_rank|... |
+|:-------------------:|---|---|---|
+| Afghanistan| 2010| 169|...|
+| ...| ...| ...|...|
+| Zimbabwe| 2019| 150|...|
 
+Para lograr esto, el script declara un dataframe por cada CSV que se lee donde se almacena el país, año y variable de interés, mientras itera por todas las filas
+
+```python
+for idx in df.index:
+    country = df['Country'][idx]
+    for year,hdi in (df.iloc[idx, idx_start_2010:idx_end]).items() :
+        new_row = {
+            'country': country,
+            'year' : year,
+            'hdi': (default_value if hdi == '..' else hdi) }
+        formated_df_hdi = formated_df_hdi.append(new_row, ignore_index=True)
+```
+Al finalizar la lectura de todos los CSV, se realiza un merge de todos los df individuales utilizando como llave al país y año para finalmente generar un solo CSV con toda la información necesaria. 
+
+```python
+df_merge = pd.merge(formated_df_tp, formated_df_ei, how='inner', on=['country','year'])
+df_merge = pd.merge(df_merge, formated_df_gdp, how='inner', on=['country','year'])
+df_merge = pd.merge(df_merge, formated_df_eyos, how='inner', on=['country','year'])
+df_merge = pd.merge(df_merge, formated_df_myos, how='inner', on=['country','year'])
+df_merge = pd.merge(df_merge, formated_df_psdr, how='inner', on=['country','year'])
+df_merge = pd.merge(df_merge, formated_df_pcl, how='inner', on=['country','year'])
+df_merge = pd.merge(df_merge, formated_df_hdi, how='inner', on=['country','year'])
+df_merge = pd.merge(df_merge, formated_df_hdi, how='inner', on=['country','year'])
+df_merge = pd.merge(df_merge, formated_df_pals, how='inner', on=['country','year'])
+df_merge = pd.merge(df_merge, formated_df_palsf, how='inner', on=['country','year'])
+df_merge = pd.merge(df_merge, formated_df_palsm, how='inner', on=['country','year'])
+df_merge.to_csv(r'proyecto_data.csv', index = False)
+```
+Finalmente tenemos una nueva estructura que se ajusta a nuestras necesidades como se observa en la siguiente imagen: 
+![Nueva estructura](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/nueva_estructura)
+
+En el siguiente enlace puedes encontrar el CSV: [Datos modelados](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/Datos_modelados) 
 
 ## Transformación en Google Data Studio 
 
