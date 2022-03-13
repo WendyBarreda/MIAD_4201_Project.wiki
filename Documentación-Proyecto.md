@@ -132,9 +132,9 @@ df_merge = pd.merge(df_merge, formated_df_palsm, how='inner', on=['country','yea
 df_merge.to_csv(r'proyecto_data.csv', index = False)
 ```
 Finalmente tenemos una nueva estructura que se ajusta a nuestras necesidades como se observa en la siguiente imagen: 
-![Nueva estructura](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/nueva_estructura)
+![Nueva estructura](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/nueva_estructura.png)
 
-En el siguiente enlace puedes encontrar el CSV: [Datos modelados](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/Datos_modelados) 
+En el siguiente enlace puedes encontrar el CSV: [Datos modelados](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/Datos_modelados/proyecto_data.csv) 
 
 ## Transformación en Google Data Studio 
 
