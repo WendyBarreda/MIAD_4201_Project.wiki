@@ -80,7 +80,7 @@ Se realiza una traducción del nombre de las variables y se cambian los tipos a 
 | Expected years of schooling (years) | Años de educación esperada | Numérica|
 | Mean years of schooling | Años de educación promedio | Numérica |
 
-## Referencias 
+# Referencias 
 
 * Case, R. (1989). El desarrollo intelectual: del nacimiento a la edad madura. Paidós Barcelona. 
 
