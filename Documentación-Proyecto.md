@@ -61,7 +61,7 @@ O de igual forma puedes utilizar la consola de tu IDE para la ejecución. Al fin
 
 ### Código
 Puedes encontrarlo en el siguiente enlace:
-* [format_data.py](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/Code/format_data.py)
+* [format_data.py](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Code/format_data.py)
 El código esta debidamente comentado para un mejor entendimiento y de igual forma, los apartados de Limpieza de datos y Modelamiento buscan describir y documentar la lógica detrás del código. 
 
 ### Estructura original de los datos
