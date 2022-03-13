@@ -22,3 +22,7 @@ Ahora bien, el verdadero punto de inflexión, tal y como se expone en la problem
 
 ## Proceso de limpieza de datos
 
+
+## Transformación en Google Data Studio 
+
+Se realiza una traducción del nombre de las variables y se cambian los tipos a las variables, para obtener finalmente: 
