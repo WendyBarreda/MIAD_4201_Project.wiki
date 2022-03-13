@@ -6,21 +6,35 @@ Panorama de la educación mundial de 2010 a 2019 y la necesidad de estrategias p
 # Fuente de datos 
 * Programa de Naciones Unidas para el Desarrollo, Reportes de Desarrollo Humano. Más información en: https://hdr.undp.org/en 
 
-# Modelado de datos
+# Extracción, limpieza , modelado e implementación de datos
 
-## Variables seleccionadas 
+El proceso general se puede resumir como se muestra en el siguiente diagrama, el cual será explicado mas adelante: 
 
-## Justificación de la selección de variables
+![Diagrama General](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/diagrama_general_procesamiento.png)
 
-La selección de variables se dio de lo general a lo particular. Lo anterior se traduce en que se parte de la población mundial total que se encuentra organizada territorialmente a través de países, quienes son medidos por las Naciones Unidas con un índice de desarrollo humano. Este índice, a su vez, está compuesto por medidas contenidas dentro de macrovariables como salud o educación.  
+## Extracción de datos
+El sitio del Programa de Naciones Unidas para el Desarrollo proporciona descargas de más de 150 indicadores globales e índices compuestos para más de 190 países en CSV y PDF. Los conjuntos de datos incluyen definiciones de indicadores y fuentes para los componentes de datos originales. 
+Debido a la diversidad de datos hemos decidido limitar el alcance del proyecto al uso de los siguientes set de datos: 
 
-Nuestro enfoque abarca el uso de los datos contenidos en la macrovariable educación. Entonces, se pretende desplegar el índice de educación de los países, índice que se alimenta del gasto público de los gobiernos en educación. Con este gasto, las instituciones implementan políticas públicas para mejorar la calidad de vida de las personas, en especial las más afectadas por la desigualdad, creando así sistemas de protección social. 
+* Child labour.csv
+* Education index.csv
+* Expected years of schooling.csv
+* Government expenditure on education.csv
+* Human Development Index (HDI).csv
+* Mean years of schooling.csv
+* Population with at least some secondary education (% ages 25 and older).csv 
+* Population with at least some secondary education, female (% ages 25 and older).csv
+* Population with at least some secondary education, male (% ages 25 and older).csv
 
-Sin embargo, estas políticas deben evaluarse por medio de medidas/métricas que permitan comparar la expectativa contra la realidad. Así llegamos a una comparativa entre la media los años que se espera la población estudie contra los años realmente estudiados. La finalidad de esta comparación es aproximarse a encontrar puntos de similitud o disimiles en la aplicación de las políticas a la sociedad. 
+Todos estos datos fueron extraídos directamente del sitio web en formato CSV mediante un proceso manual. 
 
-Ahora bien, el verdadero punto de inflexión, tal y como se expone en la problemática, tiene que ver con la primera infancia, puesto que en este punto es donde se forjan las bases para detener el avance de las desigualdades a nivel educativo, brindando las mismas oportunidades para todos los niños. Por esta razón, y partiendo del hecho que todos los niños deberían estar estudiando, se expone la tasa bruta de matriculación en pre-primaria y primaria, que se conecta a manera de contraste con la tasa de trabajo infantil y la de abandono escolar primario. Dicho contraste permite que como ciudadanos nos cuestionemos sobre la aplicación del gasto y el funcionamiento de las políticas de desarrollo educativo, si existen o no fallas y cómo podemos trazar rutas para vigilar el trabajo de los gobernantes. 
+![Descarga de CSV](https://github.com/WendyBarreda/MIAD_4201_Project/blob/main/Documentation/datos_en_crudo.PNG)
 
-## Proceso de limpieza de datos
+### Variables seleccionadas 
+
+### Justificación de la selección de variables 
+
+### Limpieza de datos
 
 
 ## Transformación en Google Data Studio 
