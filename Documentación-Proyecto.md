@@ -1,5 +1,5 @@
 # Título 
-Panorama de la educación mundial de 2010 a 2019 y la necesidad de estrategias para la población infantil 
+Panorama de la educación mundial de 2010 a 2019
 
 # Problemática o historia
 
