@@ -3,6 +3,8 @@ Panorama de la educación mundial de 2010 a 2019
 
 # Problemática o historia
 
+El concepto de capital humano empieza a ser tomado en cuenta en 1934 gracias a Schumpeter (1934) quien expone la inteligencia humana como un factor de producción significativo e intencional, que llevada a la interacción en una sociedad genera un conjunto de ideas que permite el desarrollo de habilidades empresariales, promover las innovaciones, y ser elemento revolucionario de cambio. Tal y como afirma Case (1989), el desarrollo intelectual alcanzado en la edad madura es producto directo de las potencialidades desarrolladas desde el nacimiento y en la educación del infante. También se ha demostrado la relación entre crecimiento económico e inversión en la educación, así como la relación entre la asistencia escolar y el desarrollo cognitivo que esto genera, invirtiendo desde temprana edad en la habilidades y destrezas de lo que será a futuro la mano de obra. Sin embargo, no todos los países tienen un ritmo de desarrollo en educación alto, algunos, de hecho, no pueden garantizar a todos sus ciudadanos un nivel mínimo de estudio hasta secundaria. 
+
 # Fuente de datos 
 * Programa de Naciones Unidas para el Desarrollo, Reportes de Desarrollo Humano. Más información en: https://hdr.undp.org/en 
 
@@ -22,7 +24,6 @@ Debido a la diversidad de datos hemos decidido limitar el alcance del proyecto a
 
 * Grupo: Education
 
-  * Child labour
   * Education index
   * Expected years of schooling
   * Government expenditure on education
@@ -30,9 +31,16 @@ Debido a la diversidad de datos hemos decidido limitar el alcance del proyecto a
   * Population with at least some secondary education (% ages 25 and older)
   * Population with at least some secondary education, female (% ages 25 and older)
   * Population with at least some secondary education, male (% ages 25 and older)
-  * Primary school dropout rate (% of primary school cohort)
 
 ## Justificación de la selección de variables 
+
+La selección de variables se dio de lo general a lo particular. Lo anterior se traduce en que se parte de la población mundial total que se encuentra organizada territorialmente a través de países, quienes son medidos por las Naciones Unidas con un índice de desarrollo humano. Este índice, a su vez, está compuesto por medidas contenidas dentro de macrovariables como salud o educación.  
+
+Nuestro enfoque abarca el uso de los datos contenidos en la macrovariable educación. Entonces, se pretende desplegar el índice de educación de los países, índice que se alimenta del gasto público de los gobiernos en educación. Con este gasto, las instituciones implementan políticas públicas para mejorar la calidad de vida de las personas, en especial las más afectadas por la desigualdad, creando así sistemas de protección social. 
+
+Sin embargo, estas políticas deben evaluarse por medio de medidas/métricas que permitan comparar la expectativa contra la realidad. Así llegamos a una comparativa entre la media los años que se espera la población estudie contra los años realmente estudiados. La finalidad de esta comparación es aproximarse a encontrar puntos de similitud o disimiles en la aplicación de las políticas a la sociedad. 
+
+Ahora bien, el verdadero punto de inflexión, tal y como se expone en la problemática, tiene que ver con el nivel mínimo de educación que se espera alcancen los países (educación básica y secundaria), puesto que en este punto es donde se forjan las bases para detener el avance de las desigualdades a nivel educativo, brindando las mismas oportunidades todas las personas. Por esta razón, se contrastan, con base en el género, las proporciones de individuos mayores de 25 años que han recibido al menos hasta educación secundaria. Dicho contraste permite que como ciudadanos nos cuestionemos sobre la aplicación del gasto y el funcionamiento de las políticas de desarrollo educativo, si existen o no fallas y cómo podemos trazar rutas para vigilar el trabajo de los gobernantes. 
 
 ## Extracción de datos
 Todos estos datos fueron extraídos directamente del sitio web en formato CSV mediante un proceso manual, sólo es necesario seleccionar el reporte de interés y sitio de manera automática presenta la opción de descarga como se muestra en la siguiente imagen. 
